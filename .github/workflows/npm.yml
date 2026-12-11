@@ -1,0 +1,50 @@
+# Lint, test, build and pack the npm packages on every push and pull request. Nothing is published from here: the packages are kept
+# as artifacts of the run.
+name: npm
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: npm-${{ github.ref }}
+  cancel-in-progress: true
+
+defaults:
+  run:
+    working-directory: npm
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: npm/package-lock.json
+
+      - run: npm ci --no-audit --no-fund
+
+      # The package.json and the imports of each library (tools/check-manifests.mjs), then ESLint and its boundaries.
+      - run: npm run lint
+
+      - run: npm test
+
+      # Each library into dist/, in partial compilation, as the Angular Package Format asks of a published library.
+      - run: npm run build
+
+      - run: npm run pack
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: npm-packages
+          path: npm/artifacts/*.tgz
+          if-no-files-found: error
+          retention-days: 30

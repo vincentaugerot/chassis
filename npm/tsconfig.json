@@ -1,0 +1,43 @@
+{
+  "compileOnSave": false,
+  "compilerOptions": {
+    "strict": true,
+    "paths": {
+      "@vincentaugerot/chassis-auth": ["./projects/chassis-auth/src/public-api.ts"],
+      "@vincentaugerot/chassis-auth/testing": ["./projects/chassis-auth/src/testing.ts"],
+      "@vincentaugerot/chassis-monitoring": ["./projects/chassis-monitoring/src/public-api.ts"],
+      "@vincentaugerot/chassis-files": ["./projects/chassis-files/src/public-api.ts"],
+      "@vincentaugerot/chassis-export": ["./projects/chassis-export/src/public-api.ts"]
+    },
+    "noImplicitOverride": true,
+    "noPropertyAccessFromIndexSignature": true,
+    "noImplicitReturns": true,
+    "noFallthroughCasesInSwitch": true,
+    "skipLibCheck": true,
+    "isolatedModules": true,
+    "experimentalDecorators": true,
+    "importHelpers": true,
+    "target": "ES2022",
+    "module": "preserve"
+  },
+  "angularCompilerOptions": {
+    "enableI18nLegacyMessageIdFormat": false,
+    "strictInjectionParameters": true,
+    "strictInputAccessModifiers": true,
+    "strictTemplates": true,
+    "extendedDiagnostics": {
+      "defaultCategory": "error"
+    }
+  },
+  "files": [],
+  "references": [
+    { "path": "./projects/chassis-auth/tsconfig.lib.json" },
+    { "path": "./projects/chassis-auth/tsconfig.spec.json" },
+    { "path": "./projects/chassis-monitoring/tsconfig.lib.json" },
+    { "path": "./projects/chassis-monitoring/tsconfig.spec.json" },
+    { "path": "./projects/chassis-export/tsconfig.lib.json" },
+    { "path": "./projects/chassis-export/tsconfig.spec.json" },
+    { "path": "./projects/chassis-files/tsconfig.lib.json" },
+    { "path": "./projects/chassis-files/tsconfig.spec.json" }
+  ]
+}

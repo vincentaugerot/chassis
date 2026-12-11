@@ -2,7 +2,7 @@
 
 Open-source building blocks for the business applications I build for small companies, on top of [HardSlice](https://github.com/vincentaugerot/hardslice) (.NET) and Angular.
 
-**Status: previews coming.** The .NET libraries below are extracted from a real application, built, tested and packed by the CI of this repository. They are not published on NuGet yet: the first public previews will be `0.x`.
+**Status: previews coming.** The .NET and Angular libraries below are extracted from a real application, built, tested and packed by the CI of this repository. They are not published on NuGet or npm yet: the first public previews will be `0.x`.
 
 ## .NET packages
 
@@ -21,7 +21,14 @@ Each package keeps the namespace and the assembly name `Chassis.*`: an applicati
 
 ## Angular packages
 
-The npm packages `@vincentaugerot/chassis-*` (design system, authentication, monitoring, exports, file uploads) will join this repository next.
+| Package | What it does |
+|---|---|
+| `@vincentaugerot/chassis-auth` | The session that the API keeps in a cookie: read before the first page, guards of the pages, a 401 sent to the sign-in and back, the endpoints of the sign-in, the invitations and the passwords. A limit of the API never signs anyone out. Helpers for the tests in `/testing`. |
+| `@vincentaugerot/chassis-monitoring` | Sentry started from the settings that the API writes in the page: errors, traces of the navigations, the identifier of the member and no other personal data. |
+| `@vincentaugerot/chassis-export` | The link that downloads the CSV export of a list with its current filters. |
+| `@vincentaugerot/chassis-files` | Photos reduced and compressed in the browser, without their metadata, sent with new attempts when the network fails, and shown as a thumbnail that opens the photo. |
+
+Angular 22, built in the Angular Package Format, with Angular, RxJS and Sentry as peer dependencies. Each one has a short README with an example in [`npm/projects/`](npm/projects/); the workspace is described in [`npm/README.md`](npm/README.md).
 
 ## Principles
 
@@ -35,6 +42,11 @@ The npm packages `@vincentaugerot/chassis-*` (design system, authentication, mon
 dotnet build Chassis.slnx
 dotnet test --solution Chassis.slnx       # the tests of Chassis.Files.S3 need Docker
 dotnet pack Chassis.slnx -c Release -o artifacts/
+
+cd npm
+npm ci
+npm run lint && npm test && npm run build
+npm run pack                              # npm/artifacts/*.tgz
 ```
 
 ## License

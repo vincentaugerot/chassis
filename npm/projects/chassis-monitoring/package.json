@@ -1,0 +1,33 @@
+{
+  "name": "@vincentaugerot/chassis-monitoring",
+  "version": "0.1.0-preview.1",
+  "description": "Sentry for an Angular application: started from the settings that its API writes in the page, the errors, the traces of the navigations and the identifier of the member.",
+  "keywords": [
+    "angular",
+    "sentry",
+    "monitoring"
+  ],
+  "license": "MIT",
+  "author": "Vincent Augerot",
+  "homepage": "https://github.com/vincentaugerot/chassis/tree/main/npm/projects/chassis-monitoring#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/vincentaugerot/chassis.git",
+    "directory": "npm/projects/chassis-monitoring"
+  },
+  "bugs": {
+    "url": "https://github.com/vincentaugerot/chassis/issues"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "peerDependencies": {
+    "@angular/core": "^22.0.0",
+    "@sentry/angular": "^11.0.0",
+    "@vincentaugerot/chassis-auth": "0.1.0-preview.1"
+  },
+  "sideEffects": false,
+  "exports": {
+    ".": "./src/public-api.ts"
+  }
+}

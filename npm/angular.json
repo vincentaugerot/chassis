@@ -1,0 +1,195 @@
+{
+  "$schema": "./node_modules/@angular/cli/lib/config/schema.json",
+  "version": 1,
+  "cli": {
+    "packageManager": "npm",
+    "analytics": false
+  },
+  "newProjectRoot": "projects",
+  "projects": {
+    "chassis-auth": {
+      "projectType": "library",
+      "root": "projects/chassis-auth",
+      "sourceRoot": "projects/chassis-auth",
+      "prefix": "chassis",
+      "architect": {
+        "build": {
+          "builder": "@angular/build:library",
+          "options": {
+            "tsConfig": "projects/chassis-auth/tsconfig.lib.json",
+            "outputPath": "dist/chassis-auth",
+            "assets": [
+              {
+                "glob": "README.md",
+                "input": "projects/chassis-auth",
+                "output": "."
+              }
+            ]
+          },
+          "configurations": {
+            "production": {},
+            "development": {
+              "compilationMode": "full",
+              "declarationMap": true
+            }
+          },
+          "defaultConfiguration": "production"
+        },
+        "test": {
+          "builder": "@angular/build:unit-test",
+          "options": {
+            "tsConfig": "projects/chassis-auth/tsconfig.spec.json"
+          }
+        },
+        "lint": {
+          "builder": "@angular-eslint/builder:lint",
+          "options": {
+            "lintFilePatterns": [
+              "projects/chassis-auth/**/*.ts",
+              "projects/chassis-auth/**/*.html"
+            ],
+            "eslintConfig": "eslint.config.js"
+          }
+        }
+      }
+    },
+    "chassis-monitoring": {
+      "projectType": "library",
+      "root": "projects/chassis-monitoring",
+      "sourceRoot": "projects/chassis-monitoring",
+      "prefix": "chassis",
+      "architect": {
+        "build": {
+          "builder": "@angular/build:library",
+          "options": {
+            "tsConfig": "projects/chassis-monitoring/tsconfig.lib.json",
+            "outputPath": "dist/chassis-monitoring",
+            "assets": [
+              {
+                "glob": "README.md",
+                "input": "projects/chassis-monitoring",
+                "output": "."
+              }
+            ]
+          },
+          "configurations": {
+            "production": {},
+            "development": {
+              "compilationMode": "full",
+              "declarationMap": true
+            }
+          },
+          "defaultConfiguration": "production"
+        },
+        "test": {
+          "builder": "@angular/build:unit-test",
+          "options": {
+            "tsConfig": "projects/chassis-monitoring/tsconfig.spec.json"
+          }
+        },
+        "lint": {
+          "builder": "@angular-eslint/builder:lint",
+          "options": {
+            "lintFilePatterns": [
+              "projects/chassis-monitoring/**/*.ts",
+              "projects/chassis-monitoring/**/*.html"
+            ],
+            "eslintConfig": "eslint.config.js"
+          }
+        }
+      }
+    },
+    "chassis-export": {
+      "projectType": "library",
+      "root": "projects/chassis-export",
+      "sourceRoot": "projects/chassis-export",
+      "prefix": "chassis",
+      "architect": {
+        "build": {
+          "builder": "@angular/build:library",
+          "options": {
+            "tsConfig": "projects/chassis-export/tsconfig.lib.json",
+            "outputPath": "dist/chassis-export",
+            "assets": [
+              {
+                "glob": "README.md",
+                "input": "projects/chassis-export",
+                "output": "."
+              }
+            ]
+          },
+          "configurations": {
+            "production": {},
+            "development": {
+              "compilationMode": "full",
+              "declarationMap": true
+            }
+          },
+          "defaultConfiguration": "production"
+        },
+        "test": {
+          "builder": "@angular/build:unit-test",
+          "options": {
+            "tsConfig": "projects/chassis-export/tsconfig.spec.json"
+          }
+        },
+        "lint": {
+          "builder": "@angular-eslint/builder:lint",
+          "options": {
+            "lintFilePatterns": [
+              "projects/chassis-export/**/*.ts",
+              "projects/chassis-export/**/*.html"
+            ],
+            "eslintConfig": "eslint.config.js"
+          }
+        }
+      }
+    },
+    "chassis-files": {
+      "projectType": "library",
+      "root": "projects/chassis-files",
+      "sourceRoot": "projects/chassis-files",
+      "prefix": "chassis",
+      "architect": {
+        "build": {
+          "builder": "@angular/build:library",
+          "options": {
+            "tsConfig": "projects/chassis-files/tsconfig.lib.json",
+            "outputPath": "dist/chassis-files",
+            "assets": [
+              {
+                "glob": "README.md",
+                "input": "projects/chassis-files",
+                "output": "."
+              }
+            ]
+          },
+          "configurations": {
+            "production": {},
+            "development": {
+              "compilationMode": "full",
+              "declarationMap": true
+            }
+          },
+          "defaultConfiguration": "production"
+        },
+        "test": {
+          "builder": "@angular/build:unit-test",
+          "options": {
+            "tsConfig": "projects/chassis-files/tsconfig.spec.json"
+          }
+        },
+        "lint": {
+          "builder": "@angular-eslint/builder:lint",
+          "options": {
+            "lintFilePatterns": [
+              "projects/chassis-files/**/*.ts",
+              "projects/chassis-files/**/*.html"
+            ],
+            "eslintConfig": "eslint.config.js"
+          }
+        }
+      }
+    }
+  }
+}

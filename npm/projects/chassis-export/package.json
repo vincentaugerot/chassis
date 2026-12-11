@@ -1,0 +1,31 @@
+{
+  "name": "@vincentaugerot/chassis-export",
+  "version": "0.1.0-preview.1",
+  "description": "A link that downloads the CSV export of a list with its filters, from the exports of the API.",
+  "keywords": [
+    "angular",
+    "csv",
+    "export"
+  ],
+  "license": "MIT",
+  "author": "Vincent Augerot",
+  "homepage": "https://github.com/vincentaugerot/chassis/tree/main/npm/projects/chassis-export#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/vincentaugerot/chassis.git",
+    "directory": "npm/projects/chassis-export"
+  },
+  "bugs": {
+    "url": "https://github.com/vincentaugerot/chassis/issues"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "peerDependencies": {
+    "@angular/core": "^22.0.0"
+  },
+  "sideEffects": false,
+  "exports": {
+    ".": "./src/public-api.ts"
+  }
+}

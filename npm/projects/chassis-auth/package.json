@@ -1,0 +1,36 @@
+{
+  "name": "@vincentaugerot/chassis-auth",
+  "version": "0.1.0-preview.1",
+  "description": "The session of an Angular application whose API keeps it in a cookie: its guards, its interceptor and the navigation of the sign-in.",
+  "keywords": [
+    "angular",
+    "authentication",
+    "session",
+    "guard"
+  ],
+  "license": "MIT",
+  "author": "Vincent Augerot",
+  "homepage": "https://github.com/vincentaugerot/chassis/tree/main/npm/projects/chassis-auth#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/vincentaugerot/chassis.git",
+    "directory": "npm/projects/chassis-auth"
+  },
+  "bugs": {
+    "url": "https://github.com/vincentaugerot/chassis/issues"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "peerDependencies": {
+    "@angular/common": "^22.0.0",
+    "@angular/core": "^22.0.0",
+    "@angular/router": "^22.0.0",
+    "rxjs": "^7.4.0"
+  },
+  "sideEffects": false,
+  "exports": {
+    ".": "./src/public-api.ts",
+    "./testing": "./src/testing.ts"
+  }
+}

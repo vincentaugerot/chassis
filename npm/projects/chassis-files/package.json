@@ -1,0 +1,34 @@
+{
+  "name": "@vincentaugerot/chassis-files",
+  "version": "0.1.0-preview.1",
+  "description": "Photos in an Angular application: reduced and compressed in the browser, sent with new attempts when the network fails, shown as a thumbnail that opens the photo.",
+  "keywords": [
+    "angular",
+    "upload",
+    "photo",
+    "image"
+  ],
+  "license": "MIT",
+  "author": "Vincent Augerot",
+  "homepage": "https://github.com/vincentaugerot/chassis/tree/main/npm/projects/chassis-files#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/vincentaugerot/chassis.git",
+    "directory": "npm/projects/chassis-files"
+  },
+  "bugs": {
+    "url": "https://github.com/vincentaugerot/chassis/issues"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "peerDependencies": {
+    "@angular/common": "^22.0.0",
+    "@angular/core": "^22.0.0",
+    "rxjs": "^7.4.0"
+  },
+  "sideEffects": false,
+  "exports": {
+    ".": "./src/public-api.ts"
+  }
+}

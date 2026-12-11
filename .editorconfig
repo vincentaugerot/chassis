@@ -9,3 +9,9 @@ indent_size = 4
 
 [*.{csproj,props,targets,slnx,xml,json,yml,yaml}]
 indent_size = 2
+
+[*.{ts,js,mjs,html}]
+indent_size = 2
+
+[*.ts]
+quote_type = single

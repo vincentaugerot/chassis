@@ -11,3 +11,9 @@ artifacts/
 
 # The personal settings that Claude Code writes in each clone.
 .claude/settings.local.json
+
+# The npm workspace: its packages, the libraries it builds and the caches of Angular.
+node_modules/
+npm/dist/
+npm/out-tsc/
+npm/.angular/
