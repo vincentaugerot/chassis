@@ -1,0 +1,42 @@
+# Dependabot: once a week, one pull request per ecosystem, its updates grouped. Each pull request runs the CI, licence check included
+# (tools/check-licenses.mjs). It proposes only what can pass without a decision:
+# - no major version of a NuGet or npm package: a major of .NET, Angular, TypeScript or Sentry changes the ranges that the packages
+#   declare, done by hand;
+# - never PDFsharp nor PDFsharp-MigraDoc from 6.3: later versions are under AGPL-3.0, both stay pinned to [6.2.4]
+#   (Directory.Packages.props).
+version: 2
+updates:
+  - package-ecosystem: nuget
+    directory: /
+    schedule:
+      interval: weekly
+    ignore:
+      - dependency-name: "*"
+        update-types: ["version-update:semver-major"]
+      # PDFsharp, PDFsharp-MigraDoc and any other package of the family.
+      - dependency-name: "PDFsharp*"
+        versions: [">= 6.3"]
+      - dependency-name: "MigraDoc*"
+        versions: [">= 6.3"]
+    groups:
+      nuget:
+        patterns: ["*"]
+
+  - package-ecosystem: npm
+    directory: /npm
+    schedule:
+      interval: weekly
+    ignore:
+      - dependency-name: "*"
+        update-types: ["version-update:semver-major"]
+    groups:
+      npm:
+        patterns: ["*"]
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    groups:
+      actions:
+        patterns: ["*"]

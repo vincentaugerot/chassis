@@ -34,6 +34,11 @@ Nothing to set for npm: the workflow asks GitHub for an OIDC token itself (`id-t
 
 Optionally, a tag ruleset (Settings, Rules, Rulesets, New tag ruleset, target `v*`, restrict creations, updates and deletions) keeps anyone else from pushing a release tag.
 
+For security (Settings, Advanced Security, or Code security on older settings pages):
+
+- **Private vulnerability reporting**: on. `SECURITY.md` sends reporters to it.
+- **Dependabot alerts** and **Dependabot security updates**: on. The weekly version updates of `.github/dependabot.yml` need nothing more.
+
 ### npm
 
 1. **The account and its scope.** Sign up on [npmjs.com](https://www.npmjs.com/) with the username `vincentaugerot`: the scope `@vincentaugerot` is that of the user, nothing to create. Turn on two-factor authentication (Account, Two-Factor Authentication).
@@ -108,3 +113,7 @@ A version published on npm or NuGet is never published again under the same numb
 - **`npm-publish` or `nuget-publish` failed** (a trusted publisher missing or expired, a policy inactive, a network error). Some packages may be published already. Fix the cause, then Re-run failed jobs on the page of the run: a version already on npm is skipped, and `dotnet nuget push --skip-duplicate` skips a version already on NuGet. The GitHub release waits for both jobs.
 - **`github-release` failed.** Re-run it: it creates the release, or updates its notes and files when it exists.
 - **A package published is wrong.** Release the next version, `0.1.0-preview.3`, with the fix. Then mark the bad one: `npm deprecate @vincentaugerot/chassis-auth@0.1.0-preview.2 "Use 0.1.0-preview.3"` for each npm package, and on nuget.org, Manage package, deprecate or unlist the version.
+
+## A vulnerability
+
+A report arrives privately, as a draft security advisory (`SECURITY.md`). Fix it in the private fork that the advisory offers, or on `main` when the fix reveals nothing, and release the next preview as above. Then, on the advisory: the affected versions (those below the fixed one), the patched version, then Publish advisory. GitHub then alerts the applications that use an affected version.

@@ -44,6 +44,10 @@ jobs:
 
       - run: npm ci --no-audit --no-fund
 
+      # The licence of every npm package, direct and transitive, read in the package.json of the version of package-lock.json: an
+      # allowed licence, or the step fails naming the package, its version and its licence (tools/check-licenses.mjs).
+      - run: node ../tools/check-licenses.mjs npm
+
       # The package.json and the imports of each library (tools/check-manifests.mjs), then ESLint and its boundaries.
       - run: npm run lint
 

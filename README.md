@@ -34,7 +34,7 @@ Angular 22, built in the Angular Package Format, with Angular, RxJS and Sentry a
 
 - **Runtime only.** An application built on Chassis builds, runs and deploys with public packages alone. No private tool is ever needed to keep it alive.
 - **One repository, one version.** The .NET and Angular packages are released together, under the version of one git tag, so a fix lands on both sides at once.
-- **MIT licence.** Whoever owns an application owns everything it runs on. Every dependency is under a permissive licence, checked on the version used.
+- **MIT licence.** Whoever owns an application owns everything it runs on. Every dependency, direct and transitive, is under a permissive licence, checked by the CI on the version used (`tools/check-licenses.mjs`).
 
 ## Build
 
@@ -50,9 +50,14 @@ npm run pack                              # npm/artifacts/*.tgz
 cd ..
 
 node tools/check-versions.mjs             # both sides carry one version
+node tools/check-licenses.mjs             # every dependency under an allowed licence, after restore and npm ci
 ```
 
 The version is that of the last git tag `v*`, computed by MinVer (`0.1.0-preview.0.<commits>` before the first one): the npm build asks the .NET SDK for it.
+
+## Security
+
+To report a vulnerability, see [SECURITY.md](SECURITY.md).
 
 ## License
 
