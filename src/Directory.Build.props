@@ -1,0 +1,15 @@
+<Project>
+  <Import Project="$([MSBuild]::GetPathOfFileAbove('Directory.Build.props', '$(MSBuildThisFileDirectory)../'))" />
+
+  <!-- Every project of src/ is a NuGet package. Its identifier is VincentAugerot.Chassis.*, as Chassis is taken on nuget.org; its
+       namespaces and its assembly keep the name of the project, Chassis.*, so that an application moves from the sources to the
+       package without changing a using. -->
+  <PropertyGroup>
+    <IsPackable>true</IsPackable>
+    <PackageId>VincentAugerot.$(MSBuildProjectName)</PackageId>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <None Include="README.md" Pack="true" PackagePath="/" />
+  </ItemGroup>
+</Project>

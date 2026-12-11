@@ -1,0 +1,15 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/Chassis.Csv/Chassis.Csv.csproj" />
+    <Project Path="src/Chassis.Email/Chassis.Email.csproj" />
+    <Project Path="src/Chassis.Email.Resend/Chassis.Email.Resend.csproj" />
+    <Project Path="src/Chassis.Files/Chassis.Files.csproj" />
+    <Project Path="src/Chassis.Files.S3/Chassis.Files.S3.csproj" />
+    <Project Path="src/Chassis.Images/Chassis.Images.csproj" />
+    <Project Path="src/Chassis.Pdf/Chassis.Pdf.csproj" />
+    <Project Path="src/Chassis.Qr/Chassis.Qr.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/Chassis.Tests/Chassis.Tests.csproj" />
+  </Folder>
+</Solution>

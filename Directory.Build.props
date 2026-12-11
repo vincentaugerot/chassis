@@ -1,0 +1,36 @@
+<Project>
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <LangVersion>latest</LangVersion>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <!-- NuGet security alerts (NuGetAudit, NU1901 to NU1904) stay warnings, shown at each restore: an advisory published tomorrow
+         would otherwise break the build of every commit. -->
+    <WarningsNotAsErrors>$(WarningsNotAsErrors);NU1901;NU1902;NU1903;NU1904</WarningsNotAsErrors>
+    <Deterministic>true</Deterministic>
+    <!-- Set on GitHub Actions only: the paths of the PDB are normalized there, never on a machine where the debugger needs them. -->
+    <ContinuousIntegrationBuild Condition="'$(GITHUB_ACTIONS)' == 'true'">true</ContinuousIntegrationBuild>
+    <!-- Nothing is packable unless it says so: the projects of src/ do, in src/Directory.Build.props. -->
+    <IsPackable>false</IsPackable>
+  </PropertyGroup>
+
+  <!-- The common metadata of the NuGet packages. A project of src/ adds its Description and its PackageTags. -->
+  <PropertyGroup>
+    <!-- The one version of every package of the repository, .NET and npm alike. -->
+    <Version>0.1.0-preview.1</Version>
+    <Authors>Vincent Augerot</Authors>
+    <Copyright>Copyright (c) 2026 Vincent Augerot</Copyright>
+    <PackageLicenseExpression>MIT</PackageLicenseExpression>
+    <PackageProjectUrl>https://github.com/vincentaugerot/chassis</PackageProjectUrl>
+    <RepositoryUrl>https://github.com/vincentaugerot/chassis</RepositoryUrl>
+    <RepositoryType>git</RepositoryType>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <PackageRequireLicenseAcceptance>false</PackageRequireLicenseAcceptance>
+    <!-- SourceLink, which the .NET SDK brings: the PDB points to the sources of the commit on GitHub, in a symbol package .snupkg. -->
+    <PublishRepositoryUrl>true</PublishRepositoryUrl>
+    <EmbedUntrackedSources>true</EmbedUntrackedSources>
+    <IncludeSymbols>true</IncludeSymbols>
+    <SymbolPackageFormat>snupkg</SymbolPackageFormat>
+  </PropertyGroup>
+</Project>

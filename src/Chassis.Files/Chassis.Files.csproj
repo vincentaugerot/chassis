@@ -1,0 +1,11 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- The store of the files of an application by key, IFileStore, and its adapter on a local folder, for development and the tests.
+       Chassis.Files.S3 adds the adapter of an S3 bucket. -->
+
+  <PropertyGroup>
+    <Description>A store of files by key, IFileStore (write once, read as a stream, delete), with its adapter on a local folder.</Description>
+    <PackageTags>files;storage;blob</PackageTags>
+  </PropertyGroup>
+
+</Project>

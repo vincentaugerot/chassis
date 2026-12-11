@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- Reads an image sent by a person, PNG, JPEG or WebP only, as its content says, and writes it again without its metadata, as a
+       PNG for a logo, or as a JPEG and its thumbnail for a photo. -->
+
+  <PropertyGroup>
+    <Description>Reads an uploaded image (PNG, JPEG or WebP, detected by content) and writes it again without metadata: a logo as PNG, a photo as JPEG with its thumbnail. SkiaSharp.</Description>
+    <PackageTags>images;upload;exif;skiasharp</PackageTags>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="SkiaSharp" />
+    <PackageReference Include="SkiaSharp.NativeAssets.Linux.NoDependencies" />
+  </ItemGroup>
+
+</Project>

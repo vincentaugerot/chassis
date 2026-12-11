@@ -1,0 +1,15 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- The rendering of the templates of the e-mails, Markdown and Liquid in a layout, and their sending by SMTP. -->
+
+  <PropertyGroup>
+    <Description>Renders e-mail templates written in Markdown with sandboxed Liquid variables into HTML and text, checks them, and sends e-mails over SMTP.</Description>
+    <PackageTags>email;liquid;markdown;smtp;templates</PackageTags>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Fluid.Core" />
+    <PackageReference Include="Markdig" />
+  </ItemGroup>
+
+</Project>

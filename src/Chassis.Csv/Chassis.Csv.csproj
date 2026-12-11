@@ -1,0 +1,11 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- A CSV that Excel in French opens without a setting: UTF-8 with its BOM, the separator ;, dates and numbers in the French format,
+       cells that would start a formula neutralized, written as a stream. The base class library only. -->
+
+  <PropertyGroup>
+    <Description>Writes CSV files that Excel in French opens with a double click: UTF-8 with BOM, semicolon separator, French dates and numbers, formula injection neutralized, streamed rows.</Description>
+    <PackageTags>csv;excel;export;french</PackageTags>
+  </PropertyGroup>
+
+</Project>

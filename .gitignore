@@ -1,0 +1,13 @@
+# Build output, test results and the files of IDEs: never committed.
+bin/
+obj/
+TestResults/
+.vs/
+.idea/
+*.user
+
+# The packages that dotnet pack writes, and the files the tests leave to look at.
+artifacts/
+
+# The personal settings that Claude Code writes in each clone.
+.claude/settings.local.json

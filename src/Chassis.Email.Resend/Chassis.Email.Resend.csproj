@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- The sending of the e-mails through the HTTP API of Resend, and the check and reading of its webhooks. -->
+
+  <PropertyGroup>
+    <Description>Sends the e-mails of Chassis.Email through the HTTP API of Resend, with an idempotency key, and verifies and reads its webhooks (Svix signatures).</Description>
+    <PackageTags>email;resend;webhooks;svix</PackageTags>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="../Chassis.Email/Chassis.Email.csproj" />
+  </ItemGroup>
+
+</Project>

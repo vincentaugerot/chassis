@@ -1,0 +1,25 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- A small model of a document, its header, its blocks, its table of lines with an optional total and its footer with « Page x
+       sur y », rendered as a PDF by MigraDoc and PDFsharp, inside the process. The font Inter (SIL Open Font License 1.1, Fonts/OFL.txt)
+       is embedded in the assembly with its IFontResolver: a container image often has no font, and PDFsharp 6 needs one. -->
+
+  <PropertyGroup>
+    <Description>Renders a small document model (header, fields, paragraphs, tables with totals, paged footer) as an A4 PDF with MigraDoc and PDFsharp 6.2.4 (MIT), the Inter font embedded.</Description>
+    <PackageTags>pdf;migradoc;pdfsharp;documents</PackageTags>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="PDFsharp-MigraDoc" />
+    <PackageReference Include="PDFsharp" />
+    <!-- Raises the version that PDFsharp asks for, 8.0.1, which has known vulnerabilities. -->
+    <PackageReference Include="System.Security.Cryptography.Pkcs" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <EmbeddedResource Include="Fonts/Inter-Regular.ttf" LogicalName="Chassis.Pdf.Fonts.Inter-Regular.ttf" />
+    <EmbeddedResource Include="Fonts/Inter-Bold.ttf" LogicalName="Chassis.Pdf.Fonts.Inter-Bold.ttf" />
+    <None Include="Fonts/OFL.txt" Pack="true" PackagePath="/fonts/OFL.txt" />
+  </ItemGroup>
+
+</Project>

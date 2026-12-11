@@ -1,0 +1,35 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- The tests of every package, one folder per package. The tests of Chassis.Files.S3 start a container (Testcontainers): they need
+       Docker, as GitHub Actions runners on Linux have it. -->
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <IsTestProject>true</IsTestProject>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="xunit.v3" />
+    <PackageReference Include="Shouldly" />
+    <PackageReference Include="Testcontainers" />
+    <PackageReference Include="PdfPig" />
+    <PackageReference Include="ZXing.Net" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="../../src/Chassis.Csv/Chassis.Csv.csproj" />
+    <ProjectReference Include="../../src/Chassis.Email/Chassis.Email.csproj" />
+    <ProjectReference Include="../../src/Chassis.Email.Resend/Chassis.Email.Resend.csproj" />
+    <ProjectReference Include="../../src/Chassis.Files/Chassis.Files.csproj" />
+    <ProjectReference Include="../../src/Chassis.Files.S3/Chassis.Files.S3.csproj" />
+    <ProjectReference Include="../../src/Chassis.Images/Chassis.Images.csproj" />
+    <ProjectReference Include="../../src/Chassis.Pdf/Chassis.Pdf.csproj" />
+    <ProjectReference Include="../../src/Chassis.Qr/Chassis.Qr.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Using Include="Shouldly" />
+    <Using Include="Xunit" />
+  </ItemGroup>
+
+</Project>

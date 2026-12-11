@@ -1,0 +1,53 @@
+<Project>
+  <!-- Every version in one place. A package added here is under a free and permissive licence, checked on the version used, and its
+       licence is written beside it. Versions follow the application these packages were extracted from. -->
+  <PropertyGroup>
+    <ManagePackageVersionsCentrally>true</ManagePackageVersionsCentrally>
+  </PropertyGroup>
+
+  <ItemGroup Label="Chassis.Email">
+    <!-- MIT. Liquid templates of the e-mails, in a sandbox: a template edited by a person reaches only the data given to it. -->
+    <PackageVersion Include="Fluid.Core" Version="3.0.1" />
+    <!-- BSD-2-Clause. The Markdown of the e-mails, rendered to HTML. -->
+    <PackageVersion Include="Markdig" Version="1.6.0" />
+  </ItemGroup>
+
+  <ItemGroup Label="Chassis.Images">
+    <!-- MIT. Decodes PNG, JPEG and WebP and encodes them again. The native library for Linux without a dependency on fontconfig. -->
+    <PackageVersion Include="SkiaSharp" Version="4.159.0" />
+    <PackageVersion Include="SkiaSharp.NativeAssets.Linux.NoDependencies" Version="4.159.0" />
+  </ItemGroup>
+
+  <ItemGroup Label="Chassis.Files.S3">
+    <!-- Apache-2.0. The client of the S3 API. -->
+    <PackageVersion Include="AWSSDK.S3" Version="4.1.4.1" />
+  </ItemGroup>
+
+  <ItemGroup Label="Chassis.Pdf">
+    <!-- MIT up to 6.2.4, the last version under MIT: later versions are under AGPL-3.0. Both pinned to exactly 6.2.4 by the range
+         [6.2.4], which the package keeps in its dependencies, so that an application never resolves a later version through
+         Chassis.Pdf. PDFsharp-MigraDoc alone would ask for PDFsharp 6.2.4 or later. -->
+    <PackageVersion Include="PDFsharp-MigraDoc" Version="[6.2.4]" />
+    <PackageVersion Include="PDFsharp" Version="[6.2.4]" />
+    <!-- MIT. Brought by PDFsharp at 8.0.1, which has known vulnerabilities: referenced by Chassis.Pdf at the version of .NET 10. -->
+    <PackageVersion Include="System.Security.Cryptography.Pkcs" Version="10.0.15" />
+  </ItemGroup>
+
+  <ItemGroup Label="Chassis.Qr">
+    <!-- MIT. QR codes as SVG and PNG, without System.Drawing. -->
+    <PackageVersion Include="QRCoder" Version="1.9.0" />
+  </ItemGroup>
+
+  <ItemGroup Label="Tests">
+    <!-- Apache-2.0. -->
+    <PackageVersion Include="xunit.v3" Version="4.0.4" />
+    <!-- BSD-3-Clause. -->
+    <PackageVersion Include="Shouldly" Version="4.3.0" />
+    <!-- MIT. The container of rclone serve s3 for the tests of Chassis.Files.S3. -->
+    <PackageVersion Include="Testcontainers" Version="4.17.0" />
+    <!-- Apache-2.0. Reads the text of the PDF that Chassis.Pdf renders. -->
+    <PackageVersion Include="PdfPig" Version="0.1.16" />
+    <!-- Apache-2.0. Decodes the QR codes that Chassis.Qr renders. -->
+    <PackageVersion Include="ZXing.Net" Version="0.16.11" />
+  </ItemGroup>
+</Project>

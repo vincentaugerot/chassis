@@ -1,0 +1,18 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- The store of the files in an S3 bucket, such as a bucket of Railway or Scaleway Object Storage, by configuration only. -->
+
+  <PropertyGroup>
+    <Description>The adapter of Chassis.Files on an S3 bucket (Railway, Scaleway, any S3-compatible store), with the AWS SDK.</Description>
+    <PackageTags>files;storage;s3;blob</PackageTags>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="../Chassis.Files/Chassis.Files.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="AWSSDK.S3" />
+  </ItemGroup>
+
+</Project>
