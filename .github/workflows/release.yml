@@ -1,0 +1,234 @@
+# Releases one version of every package of the repository, .NET and npm, from a tag v* (docs/releasing.md): build, tests and pack of
+# both sides by the CI workflows, one version checked on both, then npm by trusted publishing, NuGet by trusted publishing when the
+# repository variable NUGET_PUBLISH is true, and the GitHub release with the notes of CHANGELOG.md and the packages attached.
+#
+# Run by hand (Actions, Release, Run workflow) it is a dry run by default: on any branch, it goes as far as npm publish --dry-run and
+# shows the dotnet nuget push it would run, and publishes nothing. Run by hand on a tag with dry-run unchecked, it publishes again
+# what the tag did not: a version already on npm or NuGet is skipped, never published twice.
+name: Release
+
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+    inputs:
+      dry-run:
+        description: Dry run, which publishes nothing. Unchecked, the run must be on a tag v*.
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  dotnet:
+    uses: ./.github/workflows/dotnet.yml
+
+  npm:
+    uses: ./.github/workflows/npm.yml
+
+  # One version on both sides, that of the tag, and its notes in CHANGELOG.md, before anything is published.
+  check:
+    needs: [dotnet, npm]
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      dry-run: ${{ steps.mode.outputs.dry-run }}
+      version: ${{ steps.versions.outputs.version }}
+      prerelease: ${{ steps.versions.outputs.prerelease }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - id: mode
+        env:
+          EVENT: ${{ github.event_name }}
+          DRY_RUN_INPUT: ${{ inputs.dry-run }}
+          REF_TYPE: ${{ github.ref_type }}
+          TAG: ${{ github.ref_name }}
+        run: |
+          if [ "$EVENT" = workflow_dispatch ] && [ "$DRY_RUN_INPUT" = true ]; then
+            echo "dry-run=true" >> "$GITHUB_OUTPUT"
+          elif [ "$REF_TYPE" != tag ]; then
+            echo "::error::A release publishes from a tag v* only: run the workflow on a tag, or keep dry-run checked."
+            exit 1
+          elif ! git merge-base --is-ancestor HEAD origin/main; then
+            echo "::error::The tag $TAG is not on main: a release is tagged on a commit of main."
+            exit 1
+          else
+            echo "dry-run=false" >> "$GITHUB_OUTPUT"
+          fi
+          if [ "$REF_TYPE" = tag ]; then echo "expected=${TAG#v}" >> "$GITHUB_OUTPUT"; fi
+
+      - uses: actions/download-artifact@v4
+        with:
+          name: nuget-packages
+          path: artifacts
+
+      - uses: actions/download-artifact@v4
+        with:
+          name: npm-packages
+          path: npm/artifacts
+
+      # Every .nupkg, .snupkg and .tgz at one version, and on a tag, the version of the tag; a version with a suffix is a preview.
+      - id: versions
+        env:
+          EXPECTED: ${{ steps.mode.outputs.expected }}
+        run: node tools/check-versions.mjs ${EXPECTED:+--expected "$EXPECTED"}
+
+      # On a tag, the section of its version; in a dry run on a branch, that of Unreleased.
+      - env:
+          SECTION: ${{ steps.mode.outputs.expected || 'Unreleased' }}
+          VERSION: ${{ steps.versions.outputs.version }}
+          DRY_RUN: ${{ steps.mode.outputs.dry-run }}
+        run: |
+          node tools/release-notes.mjs "$SECTION" > release-notes.md
+          {
+            if [ "$DRY_RUN" = true ]; then echo "## Dry run of $VERSION: nothing is published"; else echo "## Release of $VERSION"; fi
+            echo
+            echo "Notes of the GitHub release, from the section $SECTION of CHANGELOG.md:"
+            echo
+            cat release-notes.md
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: release-notes
+          path: release-notes.md
+          if-no-files-found: error
+
+  # npm by trusted publishing (OIDC): no token is stored, npm trusts this workflow for each package (docs/releasing.md).
+  npm-publish:
+    needs: check
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          registry-url: https://registry.npmjs.org
+
+      # Trusted publishing needs npm 11.5.1 or later: the version of the workspace, its packageManager.
+      - run: npm install -g "npm@$(jq -r '.packageManager | split("@")[1]' npm/package.json)"
+
+      - uses: actions/download-artifact@v4
+        with:
+          name: npm-packages
+          path: packages
+
+      # A preview goes under the dist-tag next, so that it is never installed without asking for it; a version under latest.
+      - env:
+          DRY_RUN: ${{ needs.check.outputs.dry-run }}
+          DIST_TAG: ${{ needs.check.outputs.prerelease == 'true' && 'next' || 'latest' }}
+        run: |
+          echo "## npm" >> "$GITHUB_STEP_SUMMARY"
+          # ./ first: npm would read packages/<name>.tgz as a repository on GitHub.
+          for tarball in ./packages/*.tgz; do
+            name=$(tar -xzOf "$tarball" package/package.json | jq -r .name)
+            version=$(tar -xzOf "$tarball" package/package.json | jq -r .version)
+            if [ "$DRY_RUN" = true ]; then
+              npm publish "$tarball" --provenance --access public --tag "$DIST_TAG" --dry-run
+              echo "- $name $version: dry run, \`npm publish --dry-run\` passed, not published." >> "$GITHUB_STEP_SUMMARY"
+            elif [ "$(npm view "$name@$version" version 2>/dev/null)" = "$version" ]; then
+              echo "- $name $version: already on npm, skipped (a version is never published twice)." >> "$GITHUB_STEP_SUMMARY"
+            else
+              npm publish "$tarball" --provenance --access public --tag "$DIST_TAG"
+              echo "- $name $version: published under the dist-tag $DIST_TAG." >> "$GITHUB_STEP_SUMMARY"
+            fi
+          done
+
+  # NuGet by trusted publishing, off until the repository variable NUGET_PUBLISH is true (docs/releasing.md). Off, the packages stay
+  # in the artifact nuget-packages of the run and are attached to the GitHub release.
+  nuget-publish:
+    needs: check
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      id-token: write
+    env:
+      PUBLISH: ${{ vars.NUGET_PUBLISH == 'true' }}
+      DRY_RUN: ${{ needs.check.outputs.dry-run }}
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: nuget-packages
+          path: packages
+
+      - env:
+          NUGET_USER: ${{ vars.NUGET_USER }}
+        run: |
+          {
+            echo "## NuGet"
+            if [ "$PUBLISH" != true ]; then
+              echo "NuGet publication is off: the repository variable NUGET_PUBLISH is not \`true\`. Nothing is pushed; the packages are kept in the artifact \`nuget-packages\` of this run and attached to the GitHub release."
+            elif [ -z "$NUGET_USER" ]; then
+              echo "NuGet publication is on, but the repository variable NUGET_USER, the nuget.org account of the policy, is empty."
+            elif [ "$DRY_RUN" = true ]; then
+              echo "NuGet publication is on. Dry run: not run."
+            fi
+            echo
+            echo 'The push, each .snupkg going with its .nupkg: `dotnet nuget push "packages/*.nupkg" --api-key <the key of NuGet/login> --source https://api.nuget.org/v3/index.json --skip-duplicate`'
+            echo
+            ls packages | sed 's/^/- /'
+          } >> "$GITHUB_STEP_SUMMARY"
+          if [ "$PUBLISH" = true ] && [ -z "$NUGET_USER" ]; then
+            echo "::error::NUGET_PUBLISH is true but NUGET_USER is empty (docs/releasing.md)."
+            exit 1
+          fi
+
+      # A short-lived API key for this run, in exchange for the OIDC token of GitHub, by the policy of nuget.org.
+      - id: login
+        if: env.PUBLISH == 'true' && env.DRY_RUN == 'false'
+        uses: NuGet/login@v1
+        with:
+          user: ${{ vars.NUGET_USER }}
+
+      # --skip-duplicate: a version already on nuget.org is skipped, never pushed twice.
+      - if: env.PUBLISH == 'true' && env.DRY_RUN == 'false'
+        env:
+          NUGET_API_KEY: ${{ steps.login.outputs.NUGET_API_KEY }}
+        run: |
+          dotnet nuget push "packages/*.nupkg" --api-key "$NUGET_API_KEY" --source https://api.nuget.org/v3/index.json --skip-duplicate
+          echo "Pushed to nuget.org." >> "$GITHUB_STEP_SUMMARY"
+
+  # The GitHub release of the tag, with its notes and every package, once npm and NuGet are done. Run again, it updates them.
+  github-release:
+    needs: [check, npm-publish, nuget-publish]
+    if: needs.check.outputs.dry-run == 'false'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: release
+          merge-multiple: true
+
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          TAG: ${{ github.ref_name }}
+          PRERELEASE: ${{ needs.check.outputs.prerelease }}
+        run: |
+          cd release
+          if gh release view "$TAG" > /dev/null 2>&1; then
+            gh release edit "$TAG" --notes-file release-notes.md
+            gh release upload "$TAG" *.nupkg *.snupkg *.tgz --clobber
+          else
+            gh release create "$TAG" *.nupkg *.snupkg *.tgz --verify-tag --title "$TAG" --notes-file release-notes.md \
+              --prerelease="$PRERELEASE"
+          fi
+          echo "## GitHub release" >> "$GITHUB_STEP_SUMMARY"
+          echo "$(gh release view "$TAG" --json url --jq .url)" >> "$GITHUB_STEP_SUMMARY"

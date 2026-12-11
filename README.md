@@ -2,7 +2,7 @@
 
 Open-source building blocks for the business applications I build for small companies, on top of [HardSlice](https://github.com/vincentaugerot/hardslice) (.NET) and Angular.
 
-**Status: previews coming.** The .NET and Angular libraries below are extracted from a real application, built, tested and packed by the CI of this repository. They are not published on NuGet or npm yet: the first public previews will be `0.x`.
+**Status: previews coming.** The .NET and Angular libraries below are extracted from a real application, built, tested and packed by the CI of this repository. They are not published on NuGet or npm yet: the first public previews will be `0.x`, released from a git tag by [`release.yml`](.github/workflows/release.yml) ([docs/releasing.md](docs/releasing.md)), with their changes in [CHANGELOG.md](CHANGELOG.md).
 
 ## .NET packages
 
@@ -33,7 +33,7 @@ Angular 22, built in the Angular Package Format, with Angular, RxJS and Sentry a
 ## Principles
 
 - **Runtime only.** An application built on Chassis builds, runs and deploys with public packages alone. No private tool is ever needed to keep it alive.
-- **One repository, one version.** The .NET and Angular packages are released together, so a fix lands on both sides at once.
+- **One repository, one version.** The .NET and Angular packages are released together, under the version of one git tag, so a fix lands on both sides at once.
 - **MIT licence.** Whoever owns an application owns everything it runs on. Every dependency is under a permissive licence, checked on the version used.
 
 ## Build
@@ -47,7 +47,12 @@ cd npm
 npm ci
 npm run lint && npm test && npm run build
 npm run pack                              # npm/artifacts/*.tgz
+cd ..
+
+node tools/check-versions.mjs             # both sides carry one version
 ```
+
+The version is that of the last git tag `v*`, computed by MinVer (`0.1.0-preview.0.<commits>` before the first one): the npm build asks the .NET SDK for it.
 
 ## License
 

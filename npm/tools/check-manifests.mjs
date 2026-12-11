@@ -1,19 +1,17 @@
-// Checks what makes each library of projects/ publishable as it is: its package.json (name, the one version of the repository, licence,
+// Checks what makes each library of projects/ publishable as it is: its package.json (name, the placeholder of the version, licence,
 // repository, public access, peer dependencies only) and its imports, which name only the packages that its package.json declares and
 // never a file outside the library. Run by npm run lint, before ESLint.
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { placeholder } from './version.mjs';
 
 const workspace = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const projects = path.join(workspace, 'projects');
 const scope = '@vincentaugerot/';
 
-// The one version of every package of the repository, .NET and npm alike, written once in Directory.Build.props.
-const props = readFileSync(path.join(workspace, '..', 'Directory.Build.props'), 'utf8');
-const version = props.match(/<Version>([^<]+)<\/Version>/)?.[1];
+// The version is written nowhere in the sources: it comes from the git tag, and tools/build.mjs writes it in dist/ (tools/version.mjs).
 const errors = [];
-if (!version) errors.push('Directory.Build.props: no <Version>.');
 
 const libraries = readdirSync(projects, { withFileTypes: true })
   .filter((entry) => entry.isDirectory())
@@ -27,7 +25,7 @@ for (const library of libraries) {
 
   if (!library.startsWith('chassis-')) fail('a library of Chassis is named chassis-*.');
   if (manifest.name !== scope + library) fail(`name is ${manifest.name}, expected ${scope + library}.`);
-  if (manifest.version !== version) fail(`version is ${manifest.version}, expected ${version} (Directory.Build.props).`);
+  if (manifest.version !== placeholder) fail(`version is ${manifest.version}, expected ${placeholder}: the build writes the real one.`);
   if (manifest.license !== 'MIT') fail('license is not MIT.');
   if (manifest.publishConfig?.access !== 'public') fail('publishConfig.access is not public.');
   if (manifest.repository?.directory !== `npm/${where}`) fail(`repository.directory is not npm/${where}.`);
@@ -36,7 +34,7 @@ for (const library of libraries) {
 
   const peers = manifest.peerDependencies ?? {};
   for (const [name, range] of Object.entries(peers)) {
-    if (name.startsWith(scope) && range !== version) fail(`${name} is ${range}, expected ${version}: the libraries share one version.`);
+    if (name.startsWith(scope) && range !== placeholder) fail(`${name} is ${range}, expected ${placeholder}: the build writes the one version.`);
   }
 
   for (const file of sourceFiles(path.join(root, 'src'))) {
@@ -57,7 +55,7 @@ if (errors.length > 0) {
   console.error(errors.join('\n'));
   process.exit(1);
 }
-console.log(`${libraries.length} libraries checked, version ${version}.`);
+console.log(`${libraries.length} libraries checked.`);
 
 // The TypeScript files of a library that are published: its tests are left out.
 function* sourceFiles(directory) {

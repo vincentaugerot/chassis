@@ -5,6 +5,11 @@
     <ManagePackageVersionsCentrally>true</ManagePackageVersionsCentrally>
   </PropertyGroup>
 
+  <ItemGroup Label="Build">
+    <!-- Apache-2.0. The version of every package, read from the git tag v* at build time; a tool of the build, in no package. -->
+    <PackageVersion Include="MinVer" Version="8.0.0" />
+  </ItemGroup>
+
   <ItemGroup Label="Chassis.Email">
     <!-- MIT. Liquid templates of the e-mails, in a sandbox: a template edited by a person reaches only the data given to it. -->
     <PackageVersion Include="Fluid.Core" Version="3.0.1" />

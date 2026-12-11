@@ -9,7 +9,19 @@
     <PackageId>VincentAugerot.$(MSBuildProjectName)</PackageId>
   </PropertyGroup>
 
+  <!-- The one version of every package of the repository, .NET and npm alike, comes from the last git tag v*: MinVer computes it at
+       each build. On the commit of the tag v0.1.0-preview.2 it is 0.1.0-preview.2; on a later commit, 0.1.0-preview.2.3, three
+       commits after it; before any tag, 0.1.0-preview.0.N. npm/tools/build.mjs asks MinVer for the same value and writes it in the
+       package.json of each npm package, and tools/check-versions.mjs checks that both sides carry it (docs/releasing.md). -->
+  <PropertyGroup>
+    <MinVerTagPrefix>v</MinVerTagPrefix>
+    <MinVerMinimumMajorMinor>0.1</MinVerMinimumMajorMinor>
+    <MinVerDefaultPreReleaseIdentifiers>preview.0</MinVerDefaultPreReleaseIdentifiers>
+  </PropertyGroup>
+
   <ItemGroup>
     <None Include="README.md" Pack="true" PackagePath="/" />
+    <!-- A tool of the build: never a dependency of the package. -->
+    <PackageReference Include="MinVer" PrivateAssets="all" />
   </ItemGroup>
 </Project>

@@ -1,6 +1,6 @@
 {
   "name": "@vincentaugerot/chassis-files",
-  "version": "0.1.0-preview.1",
+  "version": "0.0.0-dev",
   "description": "Photos in an Angular application: reduced and compressed in the browser, sent with new attempts when the network fails, shown as a thumbnail that opens the photo.",
   "keywords": [
     "angular",

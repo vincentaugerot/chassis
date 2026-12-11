@@ -1,16 +1,20 @@
-# Lint, test, build and pack the npm packages on every push and pull request. Nothing is published from here: the packages are kept
-# as artifacts of the run.
+# Lint, test, build and pack the npm packages on every push to a branch and every pull request. Nothing is published from here: the
+# packages are kept as artifacts of the run. release.yml calls this workflow too, so that a release builds as the CI does; a tag
+# starts release.yml only.
 name: npm
 
 on:
   push:
+    branches: ['**']
   pull_request:
+  workflow_call:
 
 permissions:
   contents: read
 
 concurrency:
-  group: npm-${{ github.ref }}
+  # Called by release.yml, github.workflow is Release: a run of the CI never cancels the build of a release.
+  group: ${{ github.workflow }}-npm-${{ github.ref }}
   cancel-in-progress: true
 
 defaults:
@@ -23,6 +27,14 @@ jobs:
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
+        with:
+          # The version of the packages comes from the tags, through MinVer (tools/version.mjs).
+          fetch-depth: 0
+
+      # The build asks MinVer for the version, through the .NET SDK, so that the npm packages carry that of the NuGet packages.
+      - uses: actions/setup-dotnet@v4
+        with:
+          global-json-file: global.json
 
       - uses: actions/setup-node@v4
         with:
@@ -37,7 +49,8 @@ jobs:
 
       - run: npm test
 
-      # Each library into dist/, in partial compilation, as the Angular Package Format asks of a published library.
+      # Each library into dist/, in partial compilation, as the Angular Package Format asks of a published library, with the version
+      # of the repository in its package.json.
       - run: npm run build
 
       - run: npm run pack

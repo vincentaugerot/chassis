@@ -1,6 +1,6 @@
 {
   "name": "@vincentaugerot/chassis-monitoring",
-  "version": "0.1.0-preview.1",
+  "version": "0.0.0-dev",
   "description": "Sentry for an Angular application: started from the settings that its API writes in the page, the errors, the traces of the navigations and the identifier of the member.",
   "keywords": [
     "angular",
@@ -24,7 +24,7 @@
   "peerDependencies": {
     "@angular/core": "^22.0.0",
     "@sentry/angular": "^11.0.0",
-    "@vincentaugerot/chassis-auth": "0.1.0-preview.1"
+    "@vincentaugerot/chassis-auth": "0.0.0-dev"
   },
   "sideEffects": false,
   "exports": {

@@ -1,6 +1,6 @@
 {
   "name": "@vincentaugerot/chassis-export",
-  "version": "0.1.0-preview.1",
+  "version": "0.0.0-dev",
   "description": "A link that downloads the CSV export of a list with its filters, from the exports of the API.",
   "keywords": [
     "angular",

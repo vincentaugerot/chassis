@@ -15,10 +15,9 @@
     <IsPackable>false</IsPackable>
   </PropertyGroup>
 
-  <!-- The common metadata of the NuGet packages. A project of src/ adds its Description and its PackageTags. -->
+  <!-- The common metadata of the NuGet packages. A project of src/ adds its Description and its PackageTags. Their version is not
+       written here: MinVer reads it from the git tag, in src/Directory.Build.props. -->
   <PropertyGroup>
-    <!-- The one version of every package of the repository, .NET and npm alike. -->
-    <Version>0.1.0-preview.1</Version>
     <Authors>Vincent Augerot</Authors>
     <Copyright>Copyright (c) 2026 Vincent Augerot</Copyright>
     <PackageLicenseExpression>MIT</PackageLicenseExpression>

@@ -1,6 +1,6 @@
 {
   "name": "@vincentaugerot/chassis-auth",
-  "version": "0.1.0-preview.1",
+  "version": "0.0.0-dev",
   "description": "The session of an Angular application whose API keeps it in a cookie: its guards, its interceptor and the navigation of the sign-in.",
   "keywords": [
     "angular",

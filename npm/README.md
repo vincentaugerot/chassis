@@ -6,14 +6,14 @@ An Angular CLI workspace without an application: each project of `projects/` is 
 npm ci
 npm run lint    # tools/check-manifests.mjs, then ESLint and its boundaries
 npm test        # Vitest, through ng test
-npm run build   # each library into dist/, partial compilation
+npm run build   # each library into dist/, partial compilation, with the version of the repository
 npm run pack    # each built library into artifacts/*.tgz, as npm publish would send it
 ```
 
 ## Rules
 
 - A library imports only the other libraries of Chassis and the packages that its `package.json` declares in `peerDependencies`; it has no `dependencies`. `tools/check-manifests.mjs` checks it, with the name, the licence, the public access and the repository of each `package.json`.
-- Every library has the one version of the repository, `<Version>` of `../Directory.Build.props`, and a library of Chassis depends on another at that exact version.
+- Every library has the one version of the repository, which comes from the last git tag `v*` (`../docs/releasing.md`). Its `package.json` holds the placeholder `0.0.0-dev`, for its version and for the libraries of Chassis it depends on: `npm run build` asks MinVer for the version through the .NET SDK (`tools/version.mjs`) and writes it in `dist/`, so the build needs the .NET SDK of `../global.json`.
 - A peer dependency names the major version that the library needs (`^22.0.0` for Angular); the tests run on the versions of `package-lock.json`.
 
 ## Dependencies and their licences
