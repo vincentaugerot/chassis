@@ -2,7 +2,7 @@
 
 Open-source building blocks for the business applications I build for small companies, on top of [HardSlice](https://github.com/vincentaugerot/hardslice) (.NET) and Angular.
 
-**Status: previews coming.** The .NET and Angular libraries below are extracted from a real application, built, tested and packed by the CI of this repository. They are not published on NuGet or npm yet: the first public previews will be `0.x`, released from a git tag by [`release.yml`](.github/workflows/release.yml) ([docs/releasing.md](docs/releasing.md)), with their changes in [CHANGELOG.md](CHANGELOG.md).
+**Status: first preview in preparation.** The .NET and Angular libraries below are extracted from a real application, built, tested and packed by the CI of this repository. They are not on NuGet or npm yet: the first public version will be `0.1.0-preview.1`. Every version stays `0.x`, and its API may change, until the packages are stable. What each version holds is in [CHANGELOG.md](CHANGELOG.md), how it is released in [docs/releasing.md](docs/releasing.md).
 
 ## .NET packages
 

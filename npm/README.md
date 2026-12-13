@@ -41,7 +41,7 @@ The tools of the workspace, never published (versions of `package-lock.json`):
 | `jsdom` | 31.0.1 | MIT |
 | `tslib` | 2.9.1 | 0BSD |
 | `typescript` | 6.0.3 | Apache-2.0 |
-| `typescript-eslint` | 8.74.0 | MIT |
+| `typescript-eslint` | 8.75.0 | MIT |
 | `vitest` | 5.1.2 | MIT |
 
 Among what they bring, `lightningcss` (MPL-2.0) and the data of `caniuse-lite` (CC-BY-4.0), both through `@angular/build`, are used by the build only and never end up in a package: they are the two exceptions of `../tools/check-licenses.mjs`, accepted for the tools only.

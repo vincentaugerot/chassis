@@ -64,3 +64,9 @@ Lu dans la démo à son commit `7e65c836c98b9441b3fad5f3a8220f3492cabb5f` (`orig
 - **En CI**, une étape juste après `dotnet restore` dans `dotnet.yml` et après `npm ci` dans `npm.yml` : quelques dixièmes de seconde, et `release.yml`, qui appelle ces deux workflows, en profite.
 - **Dependabot comme dans la démo.** Une fois par semaine, une pull request groupée par écosystème (NuGet, npm dans `/npm`, actions). Pas de version majeure pour NuGet et npm : une majeure d'Angular, de TypeScript, de .NET ou de Sentry change les plages que déclarent les paquets, à faire à la main ; une majeure groupée ferait échouer tout le groupe. Les actions gardent leurs majeures. `PDFsharp*` et `MigraDoc*` ignorés à partir de 6.3 (`PDFsharp*` couvre `PDFsharp-MigraDoc`).
 - **`SECURITY.md`.** Signalement privé par GitHub (« Report a vulnerability »), plutôt qu'une adresse e-mail publiée ; il faut l'activer dans les réglages du dépôt (`docs/releasing.md`). Seule la dernière préversion `0.x` reçoit les corrections, publiées comme la préversion suivante, avec un avis de sécurité GitHub. Délai de première réponse annoncé : 7 jours, à ajuster par la personne si besoin.
+
+## 2026-12-13 : préparation de la première préversion
+
+- **NuGet ouvert sans attendre la réservation du préfixe** `VincentAugerot.`, facultative : elle protège le nom et ajoute une marque, y compris aux paquets déjà publiés. Règle de trusted publishing créée sur nuget.org, variables `NUGET_USER` et `NUGET_PUBLISH` posées.
+- **Le changelog parle à qui installe les paquets.** Ses lignes deviennent les notes publiques de la release : une ligne par paquet, sans le détail des outils du dépôt, qui reste dans ce fichier.
+- **`System.Security.Cryptography.Pkcs` à 10.0.16** (Dependabot), au lieu du 10.0.15 de C1.
