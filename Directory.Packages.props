@@ -25,7 +25,7 @@
 
   <ItemGroup Label="Chassis.Files.S3">
     <!-- Apache-2.0. The client of the S3 API. -->
-    <PackageVersion Include="AWSSDK.S3" Version="4.1.4.3" />
+    <PackageVersion Include="AWSSDK.S3" Version="4.1.100.1" />
   </ItemGroup>
 
   <ItemGroup Label="Chassis.Pdf">
